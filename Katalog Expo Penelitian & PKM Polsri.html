@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<!-- saved from url=(0035)http://localhost/expo_pkm/index.php -->
+<html lang="id"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Katalog Expo Penelitian &amp; PKM Polsri</title>
+  <link rel="stylesheet" href="./Katalog Expo Penelitian &amp; PKM Polsri_files/style.css">
+  <link rel="icon" type="image/png" href="./Katalog Expo Penelitian &amp; PKM Polsri_files/Polsri.png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background-color: #f9fafb;
+      color: #222;
+      margin: 0;
+      padding: 40px 20px;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: white;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .navbar .container {
+      max-width: 1200px;
+      margin: auto;
+      padding: 15px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .navbar .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar .logo img {
+      width: 40px;
+      height: 40px;
+    }
+
+    .navbar .logo span {
+      font-weight: bold;
+      color: #0033a0;
+      font-size: 18px;
+    }
+
+    .menu {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      position: relative;
+    }
+
+    .menu li {
+      position: relative;
+    }
+
+    .menu a {
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      padding: 10px;
+      display: block;
+    }
+
+    .menu a:hover {
+      color: #007bff;
+    }
+
+    /* Dropdown untuk Kategori Penelitian */
+    .dropdown {
+      position: relative;
+    }
+
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background-color: white;
+      min-width: 200px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      z-index: 1;
+      border-radius: 5px;
+      top: 100%;
+      left: 0;
+    }
+
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    .dropdown-content a {
+      color: #333;
+      padding: 12px 16px;
+      text-decoration: none;
+      display: block;
+      font-weight: 400;
+    }
+
+    .dropdown-content a:hover {
+      background-color: #f1f1f1;
+      color: #007bff;
+    }
+
+    .btn-daftar {
+      background-color: #0033a0;
+      color: white;
+      padding: 8px 14px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .btn-daftar:hover {
+      background-color: #0055d4;
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 110vh;
+      background-image: url("uploads/hero.png");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.45);
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      padding-left: 80px;
+      color: white;
+    }
+
+    .hero-content h1 {
+      font-size: 3.5em;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h2 {
+      font-size: 1.8em;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 1.2em;
+      margin-bottom: 30px;
+      line-height: 1.5;
+    }
+
+    .btn-hero {
+      background-color: #25d366;
+      color: white;
+      padding: 12px 25px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.3s ease;
+    }
+
+    .btn-hero:hover {
+      background-color: #1ebe5a;
+    }
+
+    /* Katalog Section */
+    .katalog-section {
+      padding: 50px 30px;
+      background-color: #f9fafb;
+    }
+
+    .katalog-section h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 2.5em;
+      color: #333;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      overflow: hidden;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .card h3 {
+      font-size: 1.4em;
+      margin-bottom: 10px;
+      color: #007bff;
+    }
+
+    .card p {
+      margin-bottom: 8px;
+      font-size: 1em;
+      color: #555;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 15px;
+    }
+
+    .btn-detail, .btn-edit, .btn-delete {
+      display: inline-block;
+      padding: 8px 16px;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s ease;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-detail {
+      background-color: #007bff;
+    }
+
+    .btn-detail:hover {
+      background-color: #0056b3;
+    }
+
+    .btn-edit {
+      background-color: #28a745;
+    }
+
+    .btn-edit:hover {
+      background-color: #218838;
+    }
+
+    .btn-delete {
+      background-color: #dc3545;
+    }
+
+    .btn-delete:hover {
+      background-color: #c82333;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      background-color: #f1f1f1;
+      padding: 20px;
+      margin-top: 40px;
+      color: #555;
+    }
+
+    /* WhatsApp Floating Button */
+    .whats-app {
+      position: fixed;
+      width: 60px;
+      height: 60px;
+      bottom: 40px;
+      left: 15px;
+      background-color: #25d366;
+      color: white;
+      border-radius: 50%;
+      text-align: center;
+      font-size: 32px;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      z-index: 1000;
+      transition: transform 0.3s ease;
+    }
+
+    .whats-app:hover {
+      transform: scale(1.1);
+    }
+
+    .my-float {
+      margin-top: 14px;
+    }
+
+    /* EXPO SUMMARY */
+    .expo-summary {
+      padding: 60px 0;
+      background-color: #fff;
+    }
+
+    .container-summary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      max-width: 1200px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+
+    .video-container {
+      position: relative;
+      width: 40%;
+      max-width: 400px;
+      border-radius: 15px;
+      overflow: hidden;
+    }
+
+    .video-container img {
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .play-button {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 50px;
+      color: white;
+      background-color: rgba(0, 0, 0, 0.5);
+      border-radius: 50%;
+      padding: 15px;
+    }
+
+    .text-container {
+      width: 55%;
+    }
+
+    .text-container .subtitle {
+      color: #666;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .text-container h2 {
+      font-size: 28px;
+      color: #222;
+      margin-bottom: 15px;
+    }
+
+    .text-container p {
+      color: #555;
+      line-height: 1.6;
+    }
+
+    .event-date {
+      display: flex;
+      align-items: center;
+      margin-top: 15px;
+      color: #333;
+    }
+
+    .icon-calendar {
+      font-size: 24px;
+      margin-right: 10px;
+      color: #007bff;
+    }
+  </style>
+<style>.overlay-container[data-v-90367226]{bottom:0;-moz-column-gap:0;column-gap:0;display:grid;grid-template-columns:var(--b8f9171a);left:0;position:fixed;right:0;row-gap:0;top:0;z-index:var(--ef484772)}.overlay[data-v-90367226]{background-color:rgba(0,0,0,.33);height:100%;width:100%;z-index:1}.overlay-center[data-v-90367226]{-moz-column-gap:0;column-gap:0;display:grid;grid-template-rows:var(--12361785);row-gap:0}</style></head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar">
+    <div class="container">
+      <div class="logo">
+        <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/kemendikbud.png" alt="Logo1">
+        <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/Polsri.png" alt="Logo2">
+        <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/BLU.png" alt="Logo3">
+        <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/dampak.png" alt="Logo4">
+        <span>Expo PKM Polsri</span>
+      </div>
+      <ul class="menu">
+        <li><a href="http://localhost/expo_pkm/index.php">Beranda</a></li>
+        <li class="dropdown">
+          <a href="http://localhost/expo_pkm/index.php#">Kategori Penelitian</a>
+          <div class="dropdown-content">
+            <a href="http://localhost/expo_pkm/index.php#">Teknologi dan Inovasi</a>
+            <a href="http://localhost/expo_pkm/index.php#">Kesehatan dan Lingkungan</a>
+            <a href="http://localhost/expo_pkm/index.php#">Pendidikan dan Sosial</a>
+            <a href="http://localhost/expo_pkm/index.php#">Ekonomi dan Kewirausahaan</a>
+            <a href="http://localhost/expo_pkm/index.php#">Energi dan Sumber Daya Alam</a>
+          </div>
+        </li>
+        <li><a href="http://localhost/expo_pkm/about.php">About</a></li>
+        <li><a href="http://localhost/expo_pkm/index.php#">Kontak</a></li>
+        <li><a href="http://localhost/expo_pkm/index.php#">Berita</a></li>
+      </ul>
+      <a href="http://localhost/expo_pkm/tambah.php" class="btn-daftar">+ Tambah Karya</a>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero">
+    <div class="hero-overlay">
+      <div class="hero-content">
+        <h1>INOVATION!</h1>
+        <h2>Expo Penelitian &amp; PKM Politeknik Negeri Sriwijaya 2026</h2>
+        <p>
+          Ajang karya inovasi dan penelitian terbaik dari dosen serta mahasiswa Polsri.
+        </p>
+        <a href="https://wa.me/6285788380499" class="btn-hero" target="_blank">
+          Hubungi Kami
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPO SUMMARY -->
+  <section class="expo-summary">
+    <div class="container-summary">
+      <a href="https://www.youtube.com/watch?v=Iaev4fweKwY" target="_blank" rel="noopener noreferrer" aria-label="Putar Video Expo" class="video-container">
+        <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/SECTION.JPEG" alt="Video INOVATION Polsri Expo 2025">
+        <div class="play-button" aria-hidden="true">►</div>
+      </a>
+      <div class="text-container">
+        <p class="subtitle">REKAP ACARA TAHUNAN <span class="highlight">INOVATION</span></p>
+        <h2>INOVATION Polsri Expo 2025</h2>
+        <p>
+          INOVATION Polsri Expo 2025 adalah Expo Hasil Penelitian dan Pengabdian kepada Masyarakat (EXPO PNBP) Acara ini adalah inisiatif Polsri sendiri untuk menampilkan produk inovatif dan hasil penelitian dari dosen, staf, serta mahasiswa. Tujuannya adalah untuk mewujudkan kolaborasi dan memamerkan kontribusi kampus kepada masyarakat. Acara ini berlangsung sekitar bulan November 2025.
+        </p>
+        <div class="event-date">
+          <div class="icon-calendar" aria-hidden="true"><i class="fa-regular fa-calendar-days"></i></div>
+          <div>
+            <strong>Tanggal</strong><br>
+            Rabu, 05 November 2025 - Kamis, 06 November 2025
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== DAFTAR KARYA ========== -->
+  <section class="katalog-section">
+    <h2>Daftar Karya Terbaru</h2>
+    <div class="grid">
+      
+          <div class="card">
+              <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/WhatsApp Image 2025-11-06 at 15.53.18 (2).jpeg" alt="SUSTAINABLE CAREER: PADUAN PERENCANAAN KARIR SISWA VOKASI ">
+              <h3>SUSTAINABLE CAREER: PADUAN PERENCANAAN KARIR SISWA VOKASI </h3>
+              <p><strong>Ketua Tim:</strong> Dr. Paisal, S.E., M.Si.</p>
+              <p><strong>Kategori:</strong> Pendidikan dan Sosial</p>
+              <p>Perencanaan karir yang baik dapat membantu mengurangi anngka pengangguran, tidak terlepas di kalangan lulusan SMK. Perencanaan karir di tingkat SMK membantu memberi mereka pemahaman yang lebih baik tentang dunia kerja serta keahlian yang di butuhkan industri</p>
+              <div class="card-actions">
+                  <a href="http://localhost/expo_pkm/detail.php?id=5" class="btn-detail">
+                      <i class="fas fa-eye"></i> Detail
+                  </a>
+                  <a href="http://localhost/expo_pkm/edit.php?id=5" class="btn-edit">
+                      <i class="fas fa-edit"></i> Edit
+                  </a>
+                  <a href="http://localhost/expo_pkm/index.php?delete=5" class="btn-delete" onclick="return confirm(&quot;Yakin ingin menghapus karya ini?&quot;)">
+                      <i class="fas fa-trash"></i> Hapus
+                  </a>
+              </div>
+          </div>
+          
+          <div class="card">
+              <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/WhatsApp Image 2025-11-06 at 15.53.26.jpeg" alt="METODE MULTI ATTRIBUTE UTILITY THEORY (MAUT) UNTUK PENGUKURAN INFLASI KOMODITAS PANGA BERBASIS WEBSI">
+              <h3>METODE MULTI ATTRIBUTE UTILITY THEORY (MAUT) UNTUK PENGUKURAN INFLASI KOMODITAS PANGA BERBASIS WEBSI</h3>
+              <p><strong>Ketua Tim:</strong> Malahayati, M.Kom</p>
+              <p><strong>Kategori:</strong> Teknologi dan Inovasi</p>
+              <p>Aplikasi berbasis web yang menerapkan metode Multii Attribute Utilityyy Theory (MAUT) dan IHK untuk menganalisis dan mengukur inflasi pada berbagai komoditas pangan. Sistem ini dirancang agar dapat membantu proses pengambilan keputusan dengan pendekatan berbasis dat adan perhitungan multi-kriteria</p>
+              <div class="card-actions">
+                  <a href="http://localhost/expo_pkm/detail.php?id=4" class="btn-detail">
+                      <i class="fas fa-eye"></i> Detail
+                  </a>
+                  <a href="http://localhost/expo_pkm/edit.php?id=4" class="btn-edit">
+                      <i class="fas fa-edit"></i> Edit
+                  </a>
+                  <a href="http://localhost/expo_pkm/index.php?delete=4" class="btn-delete" onclick="return confirm(&quot;Yakin ingin menghapus karya ini?&quot;)">
+                      <i class="fas fa-trash"></i> Hapus
+                  </a>
+              </div>
+          </div>
+          
+          <div class="card">
+              <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/WhatsApp Image 2025-11-06 at 15.53.23 (2).jpeg" alt="ANALISIS PERENCANAAN LABA DALAM UPAYA MENINGKATKAN PENJUALAN DAN PENDAPATAN KAIN TRADISIONAL PADA UM">
+              <h3>ANALISIS PERENCANAAN LABA DALAM UPAYA MENINGKATKAN PENJUALAN DAN PENDAPATAN KAIN TRADISIONAL PADA UM</h3>
+              <p><strong>Ketua Tim:</strong> Bainil Yulina, S.E., M.Si</p>
+              <p><strong>Kategori:</strong> Ekonomi dan Kewirausahaan</p>
+              <p>Peranan ekonomi indonesia yaitu UMKM, mendorong pertumbuhan dan pemeliharaan Ekonomi Nasional, data Dinas perindustrian, di Palembang terdapat 230 pengrajin kain tradisional seperti kain songket dan kain jumputa. </p>
+              <div class="card-actions">
+                  <a href="http://localhost/expo_pkm/detail.php?id=3" class="btn-detail">
+                      <i class="fas fa-eye"></i> Detail
+                  </a>
+                  <a href="http://localhost/expo_pkm/edit.php?id=3" class="btn-edit">
+                      <i class="fas fa-edit"></i> Edit
+                  </a>
+                  <a href="http://localhost/expo_pkm/index.php?delete=3" class="btn-delete" onclick="return confirm(&quot;Yakin ingin menghapus karya ini?&quot;)">
+                      <i class="fas fa-trash"></i> Hapus
+                  </a>
+              </div>
+          </div>
+          
+          <div class="card">
+              <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/WhatsApp Image 2025-11-06 at 15.53.18 (1).jpeg" alt="PEMANFAATAN SERAT DAUN NANAS DAN TANDAN KOSONG KELAPA SAWIT (TKKS) UNTUK PEMBUATAN BIODEGRARADABLE F">
+              <h3>PEMANFAATAN SERAT DAUN NANAS DAN TANDAN KOSONG KELAPA SAWIT (TKKS) UNTUK PEMBUATAN BIODEGRARADABLE F</h3>
+              <p><strong>Ketua Tim:</strong> Ir. Aisyah Suci Ningsih, M.T.</p>
+              <p><strong>Kategori:</strong> Teknologi dan Inovasi</p>
+              <p>Kemasan Styrofoam sulit terurai serta berbahaya bagi lingkungan dan kesehatan. Sehingga diperlukan kemasan ramah lingkungan dari limbah alami yang melimpah, yaitu serat daun nanas dan tandan kosong kelapa sawit (TKKS)</p>
+              <div class="card-actions">
+                  <a href="http://localhost/expo_pkm/detail.php?id=2" class="btn-detail">
+                      <i class="fas fa-eye"></i> Detail
+                  </a>
+                  <a href="http://localhost/expo_pkm/edit.php?id=2" class="btn-edit">
+                      <i class="fas fa-edit"></i> Edit
+                  </a>
+                  <a href="http://localhost/expo_pkm/index.php?delete=2" class="btn-delete" onclick="return confirm(&quot;Yakin ingin menghapus karya ini?&quot;)">
+                      <i class="fas fa-trash"></i> Hapus
+                  </a>
+              </div>
+          </div>
+          
+          <div class="card">
+              <img src="./Katalog Expo Penelitian &amp; PKM Polsri_files/WhatsApp Image 2025-11-06 at 15.53.07.jpeg" alt="IMPLEMENTASI METODE CUSTOMER RELATIONSHIP MANAGEMENT (CRM) PADA APLIKASI MONITORING PEMBAYARAN PAJAK">
+              <h3>IMPLEMENTASI METODE CUSTOMER RELATIONSHIP MANAGEMENT (CRM) PADA APLIKASI MONITORING PEMBAYARAN PAJAK</h3>
+              <p><strong>Ketua Tim:</strong> YULIA HAPSARI, M.KOM</p>
+              <p><strong>Kategori:</strong> Inovasi Produk</p>
+              <p>PT Go mengelola banyak kendaraan yang tersebar di berbagai kota, sehingga pemantauan pajak masih dilakukan secara manual dan sering terjadi keterlambatan pembayaran. Kondisi ini berpotensi menimbulkan denda serta mengganggu operasional. Untuk itu, dikembangkan sistem monitoring pajak kendaraan berbasis CRM guna mengotomatiskan pengingat, memusatkan data, dan meningkatka efsiensi serta epatuhan pembayaran pajak</p>
+              <div class="card-actions">
+                  <a href="http://localhost/expo_pkm/detail.php?id=1" class="btn-detail">
+                      <i class="fas fa-eye"></i> Detail
+                  </a>
+                  <a href="http://localhost/expo_pkm/edit.php?id=1" class="btn-edit">
+                      <i class="fas fa-edit"></i> Edit
+                  </a>
+                  <a href="http://localhost/expo_pkm/index.php?delete=1" class="btn-delete" onclick="return confirm(&quot;Yakin ingin menghapus karya ini?&quot;)">
+                      <i class="fas fa-trash"></i> Hapus
+                  </a>
+              </div>
+          </div>
+              </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer>
+    <p>© 2025 Luthfi Andini Politeknik Negeri Sriwijaya | Expo PKM &amp; Penelitian</p>
+  </footer>
+
+  <!-- ========== WHATSAPP FLOATING BUTTON ========== -->
+  <a href="https://wa.me/6285788380499" class="whats-app" target="_blank">
+    <i class="fa-brands fa-whatsapp my-float"></i>
+  </a>
+
+
+<div data-v-app=""><!----></div></body></html>
